@@ -43,29 +43,34 @@ def main():
     oreder = Order()
 
     while True:
+        l = len(menu)
+
         print("--Coffee menu--")
 
         for i,coffee in enumerate(menu,1):
             print(f"{i}. coffee name : {coffee.name}, price: ${coffee.price:.2f};")
         
-        print("5. view order;")
+        print(f"{(l+1)}. view order;")
 
-        print("6. checkout;")
+        print(f"{l+2}. checkout")
 
-        print("7. exit.")
+        print(f"{l+3}. exit")
 
         choice = input("Choose an option:\n")
 
-        if choice in [ '1', '2' ,'3' ,'4' ]:
-            oreder.add_item(menu[int(choice)-1])
+        if choice.isdigit():
+            choice = int(choice)
+
+        if 1<=choice <=l:
+            oreder.add_item(menu[choice-1])
         
-        elif choice == '5':
+        elif choice == l+1:
             oreder.show_order()
 
-        elif choice == '6':
+        elif choice == l+2:
             oreder.check_out()
         
-        elif choice == '7':
+        elif choice == l+3:
             print("Thanks for visiting, goodbye.")
             break
         else: 
